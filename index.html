@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Blocks the page from sending anything anywhere: your files cannot leave this device. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Media Globe: see where your news and music come from</title>
+<meta name="description" content="Turn your YouTube and Spotify history into a 3D globe of the countries your news is about and the countries your music comes from. Runs entirely in your browser: your files never leave your device.">
+<meta property="og:title" content="Media Globe">
+<meta property="og:description" content="A 3D globe of where your news and music come from, made from your own YouTube and Spotify exports, privately in your browser.">
+<meta property="og:image" content="https://globe.natekanemcclaren.com/img/og.jpg">
+<meta property="og:url" content="https://globe.natekanemcclaren.com/">
+<link rel="canonical" href="https://globe.natekanemcclaren.com/">
+<meta name="theme-color" content="#06161e">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/overpass-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ============ welcome ============ -->
+<main class="welcome" id="welcome">
+  <div class="top">
+    <div class="brand"><i></i><span class="site-name">Media Globe</span></div>
+    <a class="btn ghost small" href="#guide">How to get your files</a>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1>Where does your <em>news</em> go, and where does your <em class="m">music</em> come from?</h1>
+      <p class="lede">Drop in your YouTube or Spotify history and watch it light up a 3D globe: the countries your news is about, the countries your artists are from, month by month.</p>
+
+      <div class="resume" id="resume" hidden>
+        <span>Your globe from last time is saved in this browser.</span>
+        <button class="btn small" id="resumeBtn">Open it</button>
+        <button class="btn ghost small" id="forgetBtn">Forget it</button>
+      </div>
+
+      <div class="drop" id="drop">
+        <h2>Drop your export here</h2>
+        <p>The <code>.zip</code> files from Google Takeout and Spotify, or the files inside them. Add both to get news and music.</p>
+        <div class="row">
+          <label class="btn big" for="files">Choose files</label>
+          <input type="file" id="files" multiple accept=".zip,.json,.html,application/zip,application/json,text/html" hidden>
+          <span class="or">or</span>
+          <button class="btn ghost" id="demo">Try it with sample data</button>
+        </div>
+        <label class="privacy-line"><input type="checkbox" id="keep" checked> Keep my globe in this browser for next time</label>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="privacy-note"><b>Private by design.</b> Your files are read on your device. Nothing is uploaded, there are no accounts and no tracking.</p>
+    </div>
+    <div class="orb" role="img" aria-label="A spinning Earth with glowing points"></div>
+  </div>
+
+  <section class="block" id="guide">
+    <h2>Get your files in three steps</h2>
+    <p class="sub">YouTube shows your news and YouTube Music. Spotify shows your music, podcasts and the countries you listened from. Both services email you a download link, usually within a day, sometimes a few. Ask for both now, and try the sample globe while you wait.</p>
+    <div class="tabs" role="tablist" aria-label="Service">
+      <button role="tab" aria-selected="true" aria-controls="gYT" id="tYT">YouTube</button>
+      <button role="tab" aria-selected="false" aria-controls="gSP" id="tSP">Spotify</button>
+    </div>
+
+    <ol class="steps" id="gYT" role="tabpanel" aria-labelledby="tYT">
+      <li>
+        <h3>Pick only YouTube</h3>
+        <p>Open <a href="https://takeout.google.com/" target="_blank" rel="noopener">Google Takeout</a>, click <b>Deselect all</b>, then tick <b>YouTube and YouTube Music</b>.</p>
+        <div class="shot" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="url">takeout.google.com</div>
+          <div class="r"><span class="link">Deselect all</span><span class="small" style="margin-left:auto">52 of 52 selected</span></div>
+          <div class="r"><span class="cb"></span>Chrome</div>
+          <div class="r"><span class="cb"></span>Google Photos</div>
+          <div class="r hl"><span class="cb on"></span><b>YouTube and YouTube Music</b></div>
+        </div>
+      </li>
+      <li>
+        <h3>Choose history, as JSON</h3>
+        <p>Under it, open <b>All YouTube data included</b> and keep only <b>history</b>. Then open <b>Multiple formats</b> and set History to <b>JSON</b>. (HTML works too, it's just slower.)</p>
+        <div class="shot" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="r"><span class="pill">Multiple formats</span><span class="pill on">All YouTube data included</span></div>
+          <div class="r"><span class="cb"></span>comments</div>
+          <div class="r hl"><span class="cb on"></span><b>history</b><span class="small" style="margin-left:auto">format: <b>JSON</b> ▾</span></div>
+          <div class="r"><span class="cb"></span>videos</div>
+        </div>
+      </li>
+      <li>
+        <h3>Export and download <span class="wait">minutes to a day</span></h3>
+        <p>Click <b>Next step</b>, keep <b>Export once</b> and <b>.zip</b>, and <b>Create export</b>. Google emails you a link. Download the zip and drop it above.</p>
+        <div class="shot" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="r">Frequency: <b>Export once</b></div>
+          <div class="r">File type: <b>.zip</b> · 2 GB</div>
+          <span class="gbtn">Create export</span>
+          <div class="file"><span class="zip"></span><div><b>takeout-20261208T…-001.zip</b><div class="small">Your Google data is ready</div></div></div>
+        </div>
+      </li>
+    </ol>
+
+    <ol class="steps" id="gSP" role="tabpanel" aria-labelledby="tSP" hidden>
+      <li>
+        <h3>Open your privacy page</h3>
+        <p>Sign in at <a href="https://www.spotify.com/account/privacy/" target="_blank" rel="noopener">spotify.com/account/privacy</a> on a computer and scroll to <b>Download your data</b>.</p>
+        <div class="shot dark" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="url">spotify.com/account/privacy</div>
+          <div class="r"><b>Download your data</b></div>
+          <div class="r"><span class="cb"></span>Account data <span class="small" style="margin-left:auto">about 5 days</span></div>
+          <div class="r hl"><span class="cb on"></span><b>Extended streaming history</b><span class="small" style="margin-left:auto">up to 30 days</span></div>
+        </div>
+      </li>
+      <li>
+        <h3>Tick Extended streaming history</h3>
+        <p><b>Extended streaming history</b> covers your whole account and the countries you listened from. <b>Account data</b> arrives sooner but has only the past year. Tick one or both, click <b>Request data</b> and confirm the email Spotify sends.</p>
+        <div class="shot dark" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="r hl"><span class="cb on"></span>Extended streaming history</div>
+          <div class="r"><span class="cb on"></span>Account data</div>
+          <span class="gbtn">Request data</span>
+          <div class="small" style="margin-top:8px">Check your email to confirm the request.</div>
+        </div>
+      </li>
+      <li>
+        <h3>Download the zip <span class="wait">up to 30 days</span></h3>
+        <p>Spotify emails <b>my_spotify_data.zip</b> when it's ready, often within a week. Drop the zip above, as is.</p>
+        <div class="shot dark" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div>
+          <div class="r"><b>Your Spotify data is ready</b></div>
+          <span class="gbtn">Download</span>
+          <div class="file"><span class="zip"></span><div><b>my_spotify_data.zip</b><div class="small">Streaming_History_Audio_*.json inside</div></div></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2>What you'll see</h2>
+    <div class="cols">
+      <div><h3><span class="dot" style="color:var(--hot)"></span>News</h3><p>Videos from news channels and news podcasts, tagged with the countries they're about. A built-in list of about 350 news channels decides what counts, and you can add or remove any.</p></div>
+      <div><h3><span class="dot" style="color:var(--music)"></span>Music</h3><p>Every song you played, placed at its artist's home country, using an open table of artist origins. Fix any artist it can't place.</p></div>
+      <div><h3><span class="dot" style="color:var(--listen)"></span>Where you listened</h3><p>Spotify's Extended history records the country you were in for each play, so trips show up on the map.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Do my files get uploaded anywhere?</summary><p>No. This is a static page: your browser reads the files and draws the globe. There is no server that could receive them, and the page's security policy blocks it from sending data anywhere. You can turn off your internet after the page loads and it still works.</p></details>
+      <details><summary>What is saved, and where?</summary><p>If you leave "Keep my globe" ticked, a compact summary (video titles, channels, artists, dates) is saved in your browser's own storage on this device, so you don't have to load the files again. Your channel and artist edits are saved there too. "Forget it" deletes all of it.</p></details>
+      <details><summary>My Takeout is huge. Will it work?</summary><p>Yes. The page reads only the history file inside the zip, so a multi-gigabyte Takeout is fine. If Google split it into several zips, drop them all at once.</p></details>
+      <details><summary>Why are some news videos not on the map?</summary><p>A video is placed when its title names a country, a major city or a leader. Titles like "This week's top stories" don't, so they count toward your total but not toward a country.</p></details>
+      <details><summary>Why do some artists have no country?</summary><p>The artist table covers tens of thousands of well-known acts from Wikidata. Smaller artists may be missing. In the Music view, pick their country from the list and the globe updates.</p></details>
+      <details><summary>Does my Takeout language matter?</summary><p>JSON exports work in any language. For HTML exports, English dates are read reliably; for other languages, choose JSON in step 2.</p></details>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span><span class="site-name">Media Globe</span> runs entirely in your browser. Made by <a href="https://natekanemcclaren.com/">Nate Kane-McClaren</a>.</span>
+    <span>Country borders: Natural Earth. Artist origins: Wikidata (CC0). Earth imagery: NASA Blue Marble.</span>
+  </footer>
+</main>
+
+<!-- ============ globe ============ -->
+<div class="app" id="app" hidden>
+  <section class="stage" aria-label="Globe">
+    <div id="globe"></div>
+    <div class="loading" id="loading">Loading the globe…</div>
+    <div class="title"><h1 id="h1">Where my news goes</h1><p class="sub" id="sub"></p>
+      <div class="modes" role="tablist" aria-label="View"><button role="tab" id="mNews" aria-selected="true">News</button><button role="tab" id="mMusic" aria-selected="false">Music</button></div></div>
+    <div class="layers">
+      <button class="chip" id="lyAbout" aria-pressed="true" style="color:var(--hot)"><i></i><span style="color:var(--ink)" id="lyAboutT">What it's about</span></button>
+      <button class="chip" id="lyListen" aria-pressed="true" style="color:var(--listen)"><i></i><span style="color:var(--ink)">Where I listened</span></button>
+    </div>
+    <div class="time">
+      <button class="play" id="play" aria-label="Play months">▶</button>
+      <div class="track"><input type="range" id="month" min="0" max="7" step="1" value="6" aria-label="Month"><div class="ticks" id="ticks"></div></div>
+    </div>
+  </section>
+  <aside class="panel">
+    <div class="actions">
+      <button class="btn" id="shareBtn">Share my map</button>
+      <button class="btn ghost" id="srcBtn">News sources</button>
+    </div>
+    <p class="find" id="find">Reading your history…</p>
+    <p class="note" id="fnote"></p>
+    <div class="stats" id="stats"></div>
+    <div id="detail"></div>
+    <h2 id="rankH">Countries by share of news</h2>
+    <ul class="rank" id="rank"></ul>
+    <div id="fixBox" hidden>
+      <h2>Artists without a country</h2>
+      <p class="note" style="margin:-4px 0 8px">Your most-played artists the table doesn't know. Pick a country to place them.</p>
+      <ul class="rank fix" id="fix"></ul>
+    </div>
+    <h2>Where you listened</h2>
+    <ul class="rank" id="lrank"></ul>
+    <div class="more">
+      <button class="btn ghost small" id="addFiles">Add more files</button>
+      <button class="btn ghost small" id="csvBtn">Download monthly totals (CSV)</button>
+      <button class="btn ghost small" id="homeBtn">Start over</button>
+    </div>
+  </aside>
+</div>
+
+<!-- ============ share card ============ -->
+<dialog id="shareDlg" aria-labelledby="shareH">
+  <div class="dlg">
+    <header><h2 id="shareH">Share your map</h2><button class="x" data-close aria-label="Close">×</button></header>
+    <div class="share-grid">
+      <canvas id="card" width="1080" height="1350" aria-label="Preview of your share image"></canvas>
+      <div class="opts">
+        <label>Show</label>
+        <div class="seg" id="cardView"><button data-v="news">News</button><button data-v="music">Music</button><button data-v="both">Both</button></div>
+        <label>Year</label>
+        <div class="seg" id="cardYear"></div>
+        <p>The image shows only countries and percentages. No titles, channels, artists or dates are in it.</p>
+        <div class="row" style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn" id="cardShare">Share</button>
+          <button class="btn ghost" id="cardSave">Download PNG</button>
+        </div>
+        <p class="status" id="cardMsg" role="status"></p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ news sources ============ -->
+<dialog id="srcDlg" aria-labelledby="srcH">
+  <div class="dlg">
+    <header><div><h2 id="srcH">What counts as news</h2><p class="note">Ticked channels and podcasts count toward your news globe. Changes stay in this browser.</p></div><button class="x" data-close aria-label="Close">×</button></header>
+    <div class="src-grid">
+      <div>
+        <h3 style="margin:0 0 8px">Counted as news <span class="note" id="srcOnN"></span></h3>
+        <ul class="src-list" id="srcOn"></ul>
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px">Your other most-watched <span class="note">(tick to add)</span></h3>
+        <ul class="src-list" id="srcOff"></ul>
+        <div class="addrow" style="margin-top:12px"><input id="srcName" placeholder="Add a channel or podcast by name" aria-label="Channel or podcast name"><button class="btn small" id="srcAdd">Add</button></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-close>Done</button><button class="btn ghost" id="srcReset">Reset to the built-in list</button></div>
+  </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/ingest.js"></script>
+<script src="js/model.js"></script>
+<script src="js/store.js"></script>
+<script src="js/card.js"></script>
+<script src="lib/globe.gl-2.46.2.min.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
